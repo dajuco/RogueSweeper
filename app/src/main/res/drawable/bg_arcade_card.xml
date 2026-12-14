@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Thick Black Comic Ink Outer Silhouette -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="22dp" />
+            <solid android:color="@color/cartoon_ink" />
+        </shape>
+    </item>
+    <!-- Chunky Dark Plum 3D Bottom Lip -->
+    <item
+        android:bottom="3dp"
+        android:left="3dp"
+        android:right="3dp"
+        android:top="3dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="19dp" />
+            <solid android:color="@color/card_shadow_lip" />
+        </shape>
+    </item>
+    <!-- Glossy Top Rim Highlight -->
+    <item
+        android:bottom="8dp"
+        android:left="3dp"
+        android:right="3dp"
+        android:top="3dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="19dp" />
+            <solid android:color="@color/card_top_gloss" />
+        </shape>
+    </item>
+    <!-- Main Rich Plum-Slate Card Body -->
+    <item
+        android:bottom="8dp"
+        android:left="3dp"
+        android:right="3dp"
+        android:top="5.5dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="18dp" />
+            <solid android:color="@color/bg_card" />
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,33 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="640dp"
+    android:viewportWidth="360"
+    android:viewportHeight="640">
+    <!-- 1-3: TRINXERA DEL PRAT (Boss Trench, Sandbags & Sunset Barricades) -->
+    <path
+        android:fillColor="#212618"
+        android:pathData="M0,0h360v640h-360z" />
+    <!-- Sunset Olive-Amber Horizon Glow -->
+    <path
+        android:fillColor="#34381F"
+        android:pathData="M0,0h360v210 Q180,250 0,210 Z" />
+    <!-- Watchtower & Barricade Silhouettes -->
+    <path
+        android:fillColor="#161A10"
+        android:pathData="M22,435 L58,435 L64,535 L54,535 L50,465 L30,465 L26,535 L16,535 Z M14,422h52v15h-52z" />
+    <!-- Crossed Wooden Trench Spikes -->
+    <path
+        android:strokeColor="#161A10"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"
+        android:pathData="M286,490 L330,542 M330,490 L286,542" />
+    <!-- Stacked Cartoon Sandbags at Bottom -->
+    <path
+        android:fillColor="#4B432B"
+        android:strokeColor="#12140C"
+        android:strokeWidth="2.5"
+        android:pathData="M10,545 Q38,532 66,545 Q38,560 10,545 Z M62,547 Q90,534 118,547 Q90,562 62,547 Z M242,547 Q270,534 298,547 Q270,562 242,547 Z M294,545 Q322,532 350,545 Q322,560 294,545 Z" />
+    <path
+        android:fillColor="#13160D"
+        android:pathData="M0,556 Q180,540 360,556 L360,640 L0,640 Z" />
+</vector>

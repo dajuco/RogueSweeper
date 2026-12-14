@@ -5,67 +5,56 @@
     android:id="@+id/gameRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_screen"
-    android:paddingHorizontal="16dp"
-    android:paddingTop="14dp"
-    android:paddingBottom="16dp">
+    android:background="@drawable/bg_scene_1_1"
+    android:paddingHorizontal="14dp"
+    android:paddingTop="10dp"
+    android:paddingBottom="12dp">
 
-    <!-- Top Navigation / Action Bar -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnSurrender"
-        style="@style/Widget.Material3.Button.TextButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:letterSpacing="0.03"
-        android:text="@string/btn_surrender"
-        android:textColor="@color/text_secondary"
-        android:textSize="13sp"
-        app:icon="@drawable/ic_chevron_left"
-        app:iconPadding="4dp"
-        app:iconSize="20dp"
-        app:iconTint="@color/text_secondary"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/tvGameSlotLabel"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:background="@drawable/bg_pill_accent"
-        android:letterSpacing="0.05"
-        android:paddingHorizontal="12dp"
-        android:paddingVertical="4dp"
-        android:textColor="@color/primary_accent"
-        android:textSize="11sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="@id/btnSurrender"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/btnSurrender"
-        tools:text="Ranura 1" />
-
-    <!-- Top Tactical HUD Panel -->
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cardHud"
+    <!-- SINGLE SLEEK UNIFIED TOP CARTOON HUD BAR (Back + Mines, Lives, Shields, Gold) -->
+    <LinearLayout
+        android:id="@+id/llTopHudRow"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        app:cardBackgroundColor="@color/bg_card"
-        app:cardCornerRadius="18dp"
-        app:cardElevation="0dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/btnSurrender"
-        app:strokeColor="@color/card_stroke"
-        app:strokeWidth="1.2dp">
+        app:layout_constraintTop_toTopOf="parent">
 
+        <!-- Compact Square Back Button -->
+        <FrameLayout
+            android:id="@+id/btnSurrender"
+            android:layout_width="46dp"
+            android:layout_height="50dp"
+            android:background="@drawable/bg_arcade_card"
+            android:clickable="true"
+            android:focusable="true"
+            android:paddingBottom="4dp">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/btn_surrender"
+                android:src="@drawable/ic_chevron_left"
+                app:tint="@color/text_primary" />
+        </FrameLayout>
+
+        <Space
+            android:layout_width="8dp"
+            android:layout_height="wrap_content" />
+
+        <!-- Unified 4-Stat Cartoon Pill Bar -->
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_arcade_card"
             android:baselineAligned="false"
-            android:gravity="center"
+            android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingHorizontal="12dp"
-            android:paddingVertical="12dp">
+            android:paddingHorizontal="8dp"
+            android:paddingBottom="4dp">
 
             <!-- Mines Remaining -->
             <LinearLayout
@@ -73,226 +62,392 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:orientation="vertical">
+                android:orientation="horizontal">
 
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                <ImageView
+                    android:layout_width="19dp"
+                    android:layout_height="19dp"
+                    android:contentDescription="@string/hud_mines"
+                    android:src="@drawable/ic_mine" />
 
-                    <ImageView
-                        android:layout_width="14dp"
-                        android:layout_height="14dp"
-                        android:contentDescription="@string/hud_mines"
-                        android:src="@drawable/ic_mine" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="4dp"
-                        android:letterSpacing="0.06"
-                        android:text="@string/hud_mines"
-                        android:textColor="@color/text_tertiary"
-                        android:textSize="11sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <TextView
+                <com.example.roguesweeper.presentation.components.CartoonTextView
                     android:id="@+id/tvHudMines"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
-                    android:textColor="@color/danger_rose"
-                    android:textSize="20sp"
-                    android:textStyle="bold"
-                    tools:text="10" />
+                    android:layout_marginStart="4dp"
+                    android:fontFamily="sans-serif-black"
+                    android:includeFontPadding="false"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp"
+                    app:cartoonShadowOffset="1.5dp"
+                    app:cartoonStrokeWidth="3dp"
+                    tools:text="18" />
             </LinearLayout>
 
             <View
-                android:layout_width="1dp"
-                android:layout_height="36dp"
+                android:layout_width="2dp"
+                android:layout_height="18dp"
+                android:background="@color/card_stroke_subtle" />
+
+            <!-- Lives Available -->
+            <LinearLayout
+                android:id="@+id/cardHudLives"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.9"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="19dp"
+                    android:layout_height="19dp"
+                    android:contentDescription="@string/hud_lives"
+                    android:src="@drawable/ic_heart" />
+
+                <com.example.roguesweeper.presentation.components.CartoonTextView
+                    android:id="@+id/tvHudLives"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:fontFamily="sans-serif-black"
+                    android:includeFontPadding="false"
+                    android:textColor="@color/danger_rose_bright"
+                    android:textSize="16sp"
+                    app:cartoonShadowOffset="1.5dp"
+                    app:cartoonStrokeWidth="3dp"
+                    tools:text="2" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="2dp"
+                android:layout_height="18dp"
                 android:background="@color/card_stroke_subtle" />
 
             <!-- Shields Available -->
             <LinearLayout
+                android:id="@+id/cardHudShields"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
+                android:layout_weight="0.9"
                 android:gravity="center"
-                android:orientation="vertical">
+                android:orientation="horizontal">
 
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                <ImageView
+                    android:layout_width="19dp"
+                    android:layout_height="19dp"
+                    android:contentDescription="@string/hud_shields"
+                    android:src="@drawable/ic_shield" />
 
-                    <ImageView
-                        android:layout_width="14dp"
-                        android:layout_height="14dp"
-                        android:contentDescription="@string/hud_shields"
-                        android:src="@drawable/ic_shield" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="4dp"
-                        android:letterSpacing="0.06"
-                        android:text="@string/hud_shields"
-                        android:textColor="@color/text_tertiary"
-                        android:textSize="11sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <TextView
+                <com.example.roguesweeper.presentation.components.CartoonTextView
                     android:id="@+id/tvHudShields"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
+                    android:layout_marginStart="4dp"
+                    android:fontFamily="sans-serif-black"
+                    android:includeFontPadding="false"
                     android:textColor="@color/shield_cyan"
-                    android:textSize="20sp"
-                    android:textStyle="bold"
+                    android:textSize="16sp"
+                    app:cartoonShadowOffset="1.5dp"
+                    app:cartoonStrokeWidth="3dp"
                     tools:text="1" />
             </LinearLayout>
 
             <View
-                android:layout_width="1dp"
-                android:layout_height="36dp"
+                android:layout_width="2dp"
+                android:layout_height="18dp"
                 android:background="@color/card_stroke_subtle" />
 
-            <!-- Session Bounty Points -->
+            <!-- Session Gold Loot -->
             <LinearLayout
+                android:id="@+id/cardHudPoints"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
+                android:layout_weight="1.2"
                 android:gravity="center"
-                android:orientation="vertical">
+                android:orientation="horizontal">
 
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                <ImageView
+                    android:layout_width="19dp"
+                    android:layout_height="19dp"
+                    android:contentDescription="@string/hud_points"
+                    android:src="@drawable/ic_coin" />
 
-                    <ImageView
-                        android:layout_width="14dp"
-                        android:layout_height="14dp"
-                        android:contentDescription="@string/hud_points"
-                        android:src="@drawable/ic_coin" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="4dp"
-                        android:letterSpacing="0.06"
-                        android:text="@string/hud_points"
-                        android:textColor="@color/text_tertiary"
-                        android:textSize="11sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <TextView
+                <com.example.roguesweeper.presentation.components.CartoonTextView
                     android:id="@+id/tvHudPoints"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
+                    android:layout_marginStart="4dp"
+                    android:fontFamily="sans-serif-black"
+                    android:includeFontPadding="false"
                     android:textColor="@color/accent_gold"
-                    android:textSize="20sp"
-                    android:textStyle="bold"
-                    tools:text="0" />
+                    android:textSize="16sp"
+                    app:cartoonShadowOffset="1.5dp"
+                    app:cartoonStrokeWidth="3dp"
+                    tools:text="120" />
             </LinearLayout>
-
         </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
 
-    <!-- Tap Mode Selector -->
-    <com.google.android.material.button.MaterialButtonToggleGroup
-        android:id="@+id/toggleModeGroup"
-        android:layout_width="0dp"
+    <!-- Stage Scene Header Caption -->
+    <com.example.roguesweeper.presentation.components.CartoonTextView
+        android:id="@+id/tvGameStageInfo"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        app:checkedButton="@id/btnModeReveal"
+        android:layout_marginTop="5dp"
+        android:fontFamily="sans-serif-black"
+        android:letterSpacing="0.05"
+        android:textAllCaps="true"
+        android:textColor="@color/text_secondary"
+        android:textSize="11sp"
+        app:cartoonShadowOffset="1dp"
+        app:cartoonStrokeWidth="2.5dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cardHud"
-        app:selectionRequired="true"
-        app:singleSelection="true">
+        app:layout_constraintTop_toBottomOf="@id/llTopHudRow"
+        tools:text="FASE 2-3  •  EL GRAN POMER  •  2.0x" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnModeReveal"
-            style="@style/Widget.Material3.Button.OutlinedButton"
+    <!-- BOSS ENCOUNTER BANNER (Visible on Sublevel 3 Boss Stages!) -->
+    <LinearLayout
+        android:id="@+id/cardBossBanner"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/bg_arcade_card"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="12dp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvGameStageInfo"
+        tools:visibility="visible">
+
+        <ImageView
+            android:id="@+id/ivBossAvatar"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:contentDescription="@null"
+            tools:src="@drawable/ic_boss_apple" />
+
+        <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="46dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
             android:layout_weight="1"
-            android:letterSpacing="0.03"
-            android:text="@string/mode_reveal"
-            android:textColor="@color/text_primary"
-            android:textSize="13sp"
-            android:textStyle="bold"
-            app:cornerRadius="12dp"
-            app:icon="@drawable/ic_radar"
-            app:iconGravity="textStart"
-            app:iconPadding="8dp"
-            app:iconSize="18dp"
-            app:iconTint="@color/primary_accent"
-            app:strokeColor="@color/card_stroke" />
+            android:orientation="vertical">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnModeFlag"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="0dp"
-            android:layout_height="46dp"
-            android:layout_weight="1"
-            android:letterSpacing="0.03"
-            android:text="@string/mode_flag"
-            android:textColor="@color/text_primary"
-            android:textSize="13sp"
-            android:textStyle="bold"
-            app:cornerRadius="12dp"
-            app:icon="@drawable/ic_flag"
-            app:iconGravity="textStart"
-            app:iconPadding="8dp"
-            app:iconSize="18dp"
-            app:iconTint="@color/accent_gold"
-            app:strokeColor="@color/card_stroke" />
-    </com.google.android.material.button.MaterialButtonToggleGroup>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-    <!-- Board Grid Container Card -->
-    <com.google.android.material.card.MaterialCardView
+                <com.example.roguesweeper.presentation.components.CartoonTextView
+                    android:id="@+id/tvBossName"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="sans-serif-black"
+                    android:textAllCaps="true"
+                    android:textColor="@color/accent_gold_bright"
+                    android:textSize="14sp"
+                    app:cartoonShadowOffset="1.2dp"
+                    app:cartoonStrokeWidth="3dp"
+                    tools:text="CAP: BOMBA POMA" />
+
+                <com.example.roguesweeper.presentation.components.CartoonTextView
+                    android:id="@+id/tvBossHpPercent"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-black"
+                    android:textColor="@color/danger_rose_bright"
+                    android:textSize="12sp"
+                    app:cartoonShadowOffset="1dp"
+                    app:cartoonStrokeWidth="2.5dp"
+                    tools:text="100%" />
+            </LinearLayout>
+
+            <com.example.roguesweeper.presentation.components.BossHealthBarView
+                android:id="@+id/bossHealthBar"
+                android:layout_width="match_parent"
+                android:layout_height="20dp"
+                android:layout_marginTop="2dp" />
+
+            <TextView
+                android:id="@+id/tvBossQuote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-black"
+                android:maxLines="1"
+                android:textColor="@color/text_secondary"
+                android:textSize="10sp"
+                tools:text="«Vigila la tija... estic a punt d'esclatar!»" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- BIOME CARVED BOARD FRAME (Automatically sizes 1:1 to fit both width & height!) -->
+    <FrameLayout
         android:id="@+id/cardBoard"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginTop="14dp"
-        android:layout_marginBottom="12dp"
-        app:cardBackgroundColor="@color/bg_card_secondary"
-        app:cardCornerRadius="18dp"
-        app:cardElevation="0dp"
-        app:layout_constraintBottom_toTopOf="@id/tvInstruction"
+        android:layout_marginVertical="8dp"
+        android:background="@drawable/bg_cartoon_board_frame"
+        app:layout_constraintBottom_toTopOf="@id/llBottomControls"
         app:layout_constraintDimensionRatio="1:1"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/toggleModeGroup"
-        app:strokeColor="@color/card_stroke"
-        app:strokeWidth="1.5dp">
+        app:layout_constraintTop_toBottomOf="@id/cardBossBanner">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvBoardGrid"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:layout_marginStart="11dp"
+            android:layout_marginTop="13dp"
+            android:layout_marginEnd="11dp"
+            android:layout_marginBottom="16dp"
             android:clipToPadding="false"
-            android:padding="8dp" />
+            android:overScrollMode="never" />
 
-    </com.google.android.material.card.MaterialCardView>
+    </FrameLayout>
 
-    <!-- Hint Instruction -->
+    <!-- BOTTOM THUMB-FRIENDLY CARTOON ACTION DOCK (Reveal + Flag + Radar) -->
+    <LinearLayout
+        android:id="@+id/llBottomControls"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="4dp"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toTopOf="@id/tvInstruction"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <!-- Reveal / Smash Mode Button -->
+        <LinearLayout
+            android:id="@+id/btnModeReveal"
+            android:layout_width="0dp"
+            android:layout_height="58dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_arcade_mode_reveal"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingHorizontal="6dp"
+            android:paddingBottom="5dp">
+
+            <ImageView
+                android:id="@+id/ivModeReveal"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_pickaxe" />
+
+            <com.example.roguesweeper.presentation.components.CartoonTextView
+                android:id="@+id/tvModeReveal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:fontFamily="sans-serif-black"
+                android:letterSpacing="0.02"
+                android:text="@string/mode_reveal"
+                android:textAllCaps="true"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                app:cartoonShadowOffset="1.5dp"
+                app:cartoonStrokeWidth="3.2dp" />
+        </LinearLayout>
+
+        <Space
+            android:layout_width="8dp"
+            android:layout_height="wrap_content" />
+
+        <!-- Flag Mode Button -->
+        <LinearLayout
+            android:id="@+id/btnModeFlag"
+            android:layout_width="0dp"
+            android:layout_height="58dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_arcade_mode_flag"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingHorizontal="6dp"
+            android:paddingBottom="5dp">
+
+            <ImageView
+                android:id="@+id/ivModeFlag"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_flag_marker" />
+
+            <com.example.roguesweeper.presentation.components.CartoonTextView
+                android:id="@+id/tvModeFlag"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:fontFamily="sans-serif-black"
+                android:letterSpacing="0.02"
+                android:text="@string/mode_flag"
+                android:textAllCaps="true"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                app:cartoonShadowOffset="1.5dp"
+                app:cartoonStrokeWidth="3.2dp" />
+        </LinearLayout>
+
+        <!-- Active Radar Button (Visible when radar upgrade > 0) -->
+        <LinearLayout
+            android:id="@+id/btnUseRadar"
+            android:layout_width="wrap_content"
+            android:layout_height="58dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_arcade_mode_radar"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:minWidth="78dp"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp"
+            android:paddingBottom="5dp"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <ImageView
+                android:id="@+id/ivRadarIcon"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="@string/mode_radar"
+                android:src="@drawable/ic_radar" />
+
+            <com.example.roguesweeper.presentation.components.CartoonTextView
+                android:id="@+id/tvRadarCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:fontFamily="sans-serif-black"
+                android:textColor="@color/shield_bright"
+                android:textSize="14sp"
+                app:cartoonShadowOffset="1.5dp"
+                app:cartoonStrokeWidth="3.2dp"
+                tools:text="2" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Compact Hint Footer -->
     <TextView
         android:id="@+id/tvInstruction"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/game_instruction"
-        android:textColor="@color/text_tertiary"
-        android:textSize="11sp"
+        android:textColor="@color/text_secondary"
+        android:textSize="10.5sp"
+        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

@@ -1,0 +1,33 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="640dp"
+    android:viewportWidth="360"
+    android:viewportHeight="640">
+    <!-- 3-1: PONT D'ENTRADA (Castle Drawbridge, Moat & Twin Gate Towers) -->
+    <path
+        android:fillColor="#17132E"
+        android:pathData="M0,0h360v640h-360z" />
+    <!-- Moonlit Glow -->
+    <path
+        android:fillColor="#27204D"
+        android:pathData="M180,95m-75,0a75,75 0,1 1,150 0a75,75 0,1 1,-150 0" />
+    <!-- Left & Right Crenellated Castle Gate Towers -->
+    <path
+        android:fillColor="#110D22"
+        android:pathData="M0,70h16v18h14v-18h16v18h14v-18h16v485h-76z M284,70h16v18h14v-18h16v18h14v-18h16v485h-76z" />
+    <!-- Drawbridge Chains -->
+    <path
+        android:strokeColor="#3A315E"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M68,145 L118,545 M292,145 L242,545" />
+    <!-- Wooden Drawbridge Planks over Dark Moat -->
+    <path
+        android:fillColor="#0E192D"
+        android:pathData="M0,545h360v95h-360z" />
+    <path
+        android:fillColor="#3A261B"
+        android:strokeColor="#120D1D"
+        android:strokeWidth="3"
+        android:pathData="M95,536 L265,536 L295,640 L65,640 Z" />
+</vector>

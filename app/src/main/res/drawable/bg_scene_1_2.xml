@@ -1,0 +1,40 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="640dp"
+    android:viewportWidth="360"
+    android:viewportHeight="640">
+    <!-- 1-2: CAMÍ DEL CAMPAMENT (Meadow Camp Trail, Wooden Fences & Tents) -->
+    <path
+        android:fillColor="#182C1E"
+        android:pathData="M0,0h360v640h-360z" />
+    <path
+        android:fillColor="#233F29"
+        android:pathData="M0,0h360v195 Q180,235 0,195 Z" />
+    <!-- Hanging Camp Pennant String -->
+    <path
+        android:strokeColor="#101D13"
+        android:strokeWidth="2.5"
+        android:pathData="M0,78 Q180,118 360,78" />
+    <path
+        android:fillColor="#9E3B33"
+        android:pathData="M65,88 L82,91 L72,107 Z M172,98 L190,98 L181,115 Z M278,91 L295,88 L288,107 Z" />
+    <!-- Distant Camp Tents Silhouette -->
+    <path
+        android:fillColor="#2D4F33"
+        android:pathData="M18,525 L58,470 L98,525 Z" />
+    <path
+        android:fillColor="#FFC800"
+        android:fillAlpha="0.35"
+        android:pathData="M50,525 L58,498 L66,525 Z" />
+    <path
+        android:fillColor="#2D4F33"
+        android:pathData="M268,530 L310,474 L352,530 Z" />
+    <!-- Wooden Fence Posts along Camp Path -->
+    <path
+        android:fillColor="#2A1F16"
+        android:pathData="M22,520h10v45h-10z M62,524h10v45h-10z M10,532h75v7h-75z M288,524h10v45h-10z M328,520h10v45h-10z M275,532h75v7h-75z" />
+    <!-- Foreground Earth -->
+    <path
+        android:fillColor="#111F14"
+        android:pathData="M0,552 Q180,530 360,552 L360,640 L0,640 Z" />
+</vector>

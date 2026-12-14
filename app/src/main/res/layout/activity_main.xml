@@ -1,399 +1,281 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_screen"
-    android:fillViewport="true">
+    android:paddingHorizontal="18dp"
+    android:paddingTop="24dp"
+    android:paddingBottom="24dp">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="match_parent"
+    <!-- Brand-New Mascot Logo & Title -->
+    <ImageView
+        android:id="@+id/ivGameLogo"
+        android:layout_width="96dp"
+        android:layout_height="96dp"
+        android:layout_marginTop="12dp"
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/ic_game_logo"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <com.example.roguesweeper.presentation.components.CartoonTextView
+        android:id="@+id/tvAppTitle"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:paddingHorizontal="24dp"
-        android:paddingVertical="28dp">
+        android:layout_marginTop="6dp"
+        android:fontFamily="sans-serif-black"
+        android:letterSpacing="0.03"
+        android:text="@string/app_name"
+        android:textColor="@color/accent_gold_bright"
+        android:textSize="32sp"
+        app:cartoonShadowOffset="3dp"
+        app:cartoonStrokeWidth="5dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/ivGameLogo" />
 
-        <!-- Logo & Emblem -->
-        <FrameLayout
-            android:id="@+id/flLogoContainer"
-            android:layout_width="88dp"
-            android:layout_height="88dp"
-            android:layout_marginTop="16dp"
-            android:background="@drawable/bg_hud_stat"
-            android:padding="8dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
+    <com.example.roguesweeper.presentation.components.CartoonTextView
+        android:id="@+id/tvFileSelectSubtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:fontFamily="sans-serif-black"
+        android:letterSpacing="0.08"
+        android:text="@string/file_select_title"
+        android:textAllCaps="true"
+        android:textColor="@color/text_secondary"
+        android:textSize="13sp"
+        app:cartoonShadowOffset="1.5dp"
+        app:cartoonStrokeWidth="3dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvAppTitle" />
 
-            <ImageView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:contentDescription="@string/app_name"
-                android:src="@drawable/ic_game_logo" />
-        </FrameLayout>
+    <!-- Delete Mode Warning Banner -->
+    <com.example.roguesweeper.presentation.components.CartoonTextView
+        android:id="@+id/tvDeleteHint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:fontFamily="sans-serif-black"
+        android:text="@string/delete_file_hint"
+        android:textColor="@color/danger_rose_bright"
+        android:textSize="12sp"
+        android:visibility="invisible"
+        app:cartoonShadowOffset="1dp"
+        app:cartoonStrokeWidth="2.5dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvFileSelectSubtitle"
+        tools:visibility="visible" />
 
-        <!-- Game Title -->
-        <TextView
-            android:id="@+id/tvAppTitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:letterSpacing="0.08"
-            android:text="@string/app_name"
-            android:textColor="@color/text_primary"
-            android:textSize="28sp"
-            android:textStyle="bold"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/flLogoContainer" />
+    <!-- ISAAC-STYLE 3 VERTICAL SAVE-FILE POSTERS -->
+    <LinearLayout
+        android:id="@+id/llFilePosters"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="24dp"
+        android:baselineAligned="false"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingVertical="8dp"
+        app:layout_constraintBottom_toTopOf="@id/btnDeleteFileMode"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHeight_max="270dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvDeleteHint">
 
-        <!-- Edition Badge Pill -->
-        <TextView
-            android:id="@+id/tvEditionBadge"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:background="@drawable/bg_pill_accent"
-            android:letterSpacing="0.12"
-            android:paddingHorizontal="12dp"
-            android:paddingVertical="4dp"
-            android:text="@string/game_edition"
-            android:textColor="@color/primary_accent"
-            android:textSize="11sp"
-            android:textStyle="bold"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvAppTitle" />
-
-        <TextView
-            android:id="@+id/tvSubtitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:text="@string/tagline"
-            android:textColor="@color/text_secondary"
-            android:textSize="13sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvEditionBadge" />
-
-        <!-- Slot Selection Section -->
+        <!-- SAVE FILE 1 -->
         <LinearLayout
-            android:id="@+id/llSlotSection"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            app:layout_constraintTop_toBottomOf="@id/tvSubtitle">
+            android:id="@+id/cardFile1"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/bg_file_card"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingHorizontal="6dp"
+            android:paddingTop="14dp"
+            android:paddingBottom="18dp"
+            android:rotation="-1.5">
 
             <TextView
-                android:layout_width="0dp"
+                android:id="@+id/tvFile1Percent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:letterSpacing="0.04"
-                android:text="@string/slot_prompt"
-                android:textAllCaps="true"
-                android:textColor="@color/text_tertiary"
-                android:textSize="11sp"
-                android:textStyle="bold" />
+                android:fontFamily="sans-serif-black"
+                android:textColor="#2A2038"
+                android:textSize="20sp"
+                tools:text="27%" />
 
+            <ImageView
+                android:id="@+id/ivFile1Doodle"
+                android:layout_width="68dp"
+                android:layout_height="0dp"
+                android:layout_marginVertical="8dp"
+                android:layout_weight="1"
+                android:contentDescription="@string/slot_1"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_file_doodle_1" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-black"
+                android:letterSpacing="0.03"
+                android:text="@string/file_1_label"
+                android:textAllCaps="true"
+                android:textColor="#2A2038"
+                android:textSize="13sp" />
         </LinearLayout>
 
-        <com.google.android.material.button.MaterialButtonToggleGroup
-            android:id="@+id/toggleGroupSlots"
+        <Space
+            android:layout_width="10dp"
+            android:layout_height="wrap_content" />
+
+        <!-- SAVE FILE 2 -->
+        <LinearLayout
+            android:id="@+id/cardFile2"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            app:checkedButton="@id/btnSlot1"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/llSlotSection"
-            app:selectionRequired="true"
-            app:singleSelection="true">
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/bg_file_card"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingHorizontal="6dp"
+            android:paddingTop="14dp"
+            android:paddingBottom="18dp"
+            android:rotation="0.8">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnSlot1"
-                style="@style/Widget.Material3.Button.OutlinedButton"
-                android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_weight="1"
-                android:letterSpacing="0.02"
-                android:text="@string/slot_1"
-                android:textColor="@color/text_primary"
-                android:textSize="14sp"
-                app:cornerRadius="12dp"
-                app:strokeColor="@color/card_stroke" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnSlot2"
-                style="@style/Widget.Material3.Button.OutlinedButton"
-                android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_weight="1"
-                android:letterSpacing="0.02"
-                android:text="@string/slot_2"
-                android:textColor="@color/text_primary"
-                android:textSize="14sp"
-                app:cornerRadius="12dp"
-                app:strokeColor="@color/card_stroke" />
-        </com.google.android.material.button.MaterialButtonToggleGroup>
-
-        <!-- Profile Dashboard Card -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/cardProfile"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            app:cardBackgroundColor="@color/bg_card"
-            app:cardCornerRadius="20dp"
-            app:cardElevation="0dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/toggleGroupSlots"
-            app:strokeColor="@color/card_stroke"
-            app:strokeWidth="1.2dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
+            <TextView
+                android:id="@+id/tvFile2Percent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="20dp">
+                android:fontFamily="sans-serif-black"
+                android:textColor="#2A2038"
+                android:textSize="20sp"
+                tools:text="0%" />
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
+            <ImageView
+                android:id="@+id/ivFile2Doodle"
+                android:layout_width="68dp"
+                android:layout_height="0dp"
+                android:layout_marginVertical="8dp"
+                android:layout_weight="1"
+                android:contentDescription="@string/slot_2"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_file_doodle_2" />
 
-                    <View
-                        android:layout_width="8dp"
-                        android:layout_height="8dp"
-                        android:background="@drawable/bg_pill_accent" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-black"
+                android:letterSpacing="0.03"
+                android:text="@string/file_2_label"
+                android:textAllCaps="true"
+                android:textColor="#2A2038"
+                android:textSize="13sp" />
+        </LinearLayout>
 
-                    <TextView
-                        android:id="@+id/tvProfileTitle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:letterSpacing="0.05"
-                        android:textAllCaps="true"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="12sp"
-                        android:textStyle="bold"
-                        tools:text="Estat del Perfil (Ranura 1)" />
-                </LinearLayout>
+        <Space
+            android:layout_width="10dp"
+            android:layout_height="wrap_content" />
 
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginTop="14dp"
-                    android:layout_marginBottom="16dp"
-                    android:background="@color/card_stroke_subtle" />
-
-                <!-- 3 Stats in Modern Badges -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:baselineAligned="false"
-                    android:orientation="horizontal">
-
-                    <!-- Points Stat -->
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_hud_stat"
-                        android:gravity="center"
-                        android:orientation="vertical"
-                        android:paddingHorizontal="6dp"
-                        android:paddingVertical="12dp">
-
-                        <ImageView
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:contentDescription="@string/points_label"
-                            android:src="@drawable/ic_coin" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:letterSpacing="0.04"
-                            android:text="@string/points_label"
-                            android:textAllCaps="true"
-                            android:textColor="@color/text_tertiary"
-                            android:textSize="10sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvProfilePoints"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:textColor="@color/accent_gold"
-                            android:textSize="18sp"
-                            android:textStyle="bold"
-                            tools:text="250" />
-                    </LinearLayout>
-
-                    <Space
-                        android:layout_width="8dp"
-                        android:layout_height="wrap_content" />
-
-                    <!-- Shields Stat -->
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_hud_stat"
-                        android:gravity="center"
-                        android:orientation="vertical"
-                        android:paddingHorizontal="6dp"
-                        android:paddingVertical="12dp">
-
-                        <ImageView
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:contentDescription="@string/shields_label"
-                            android:src="@drawable/ic_shield" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:letterSpacing="0.04"
-                            android:text="@string/shields_label"
-                            android:textAllCaps="true"
-                            android:textColor="@color/text_tertiary"
-                            android:textSize="10sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvProfileShields"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:textColor="@color/shield_cyan"
-                            android:textSize="18sp"
-                            android:textStyle="bold"
-                            tools:text="1" />
-                    </LinearLayout>
-
-                    <Space
-                        android:layout_width="8dp"
-                        android:layout_height="wrap_content" />
-
-                    <!-- Upgrades Stat -->
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_hud_stat"
-                        android:gravity="center"
-                        android:orientation="vertical"
-                        android:paddingHorizontal="6dp"
-                        android:paddingVertical="12dp">
-
-                        <ImageView
-                            android:layout_width="22dp"
-                            android:layout_height="22dp"
-                            android:contentDescription="@string/upgrades_active_label"
-                            android:src="@drawable/ic_star" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:letterSpacing="0.04"
-                            android:text="@string/upgrades_active_label"
-                            android:textAllCaps="true"
-                            android:textColor="@color/text_tertiary"
-                            android:textSize="10sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvProfileUpgrades"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:textColor="@color/success_emerald"
-                            android:textSize="18sp"
-                            android:textStyle="bold"
-                            tools:text="3 / 4" />
-                    </LinearLayout>
-
-                </LinearLayout>
-
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Main Action Buttons -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnPlayGame"
+        <!-- SAVE FILE 3 -->
+        <LinearLayout
+            android:id="@+id/cardFile3"
             android:layout_width="0dp"
-            android:layout_height="56dp"
-            android:layout_marginTop="28dp"
-            android:backgroundTint="@color/primary_accent_dark"
-            android:letterSpacing="0.06"
-            android:text="@string/btn_play"
-            android:textColor="@color/white"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            app:cornerRadius="16dp"
-            app:elevation="2dp"
-            app:icon="@drawable/ic_play"
-            app:iconGravity="textStart"
-            app:iconPadding="10dp"
-            app:iconTint="@color/white"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cardProfile" />
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/bg_file_card"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingHorizontal="6dp"
+            android:paddingTop="14dp"
+            android:paddingBottom="18dp"
+            android:rotation="1.6">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnOpenShop"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="0dp"
-            android:layout_height="54dp"
-            android:layout_marginTop="12dp"
-            android:backgroundTint="@color/gold_bg"
-            android:letterSpacing="0.06"
-            android:text="@string/btn_shop"
-            android:textColor="@color/accent_gold"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            app:cornerRadius="16dp"
-            app:icon="@drawable/ic_store"
-            app:iconGravity="textStart"
-            app:iconPadding="10dp"
-            app:iconTint="@color/accent_gold"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/btnPlayGame"
-            app:strokeColor="@color/gold_border"
-            app:strokeWidth="1.2dp" />
+            <TextView
+                android:id="@+id/tvFile3Percent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-black"
+                android:textColor="#2A2038"
+                android:textSize="20sp"
+                tools:text="100%" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnResetSlot"
-            style="@style/Widget.Material3.Button.TextButton"
+            <ImageView
+                android:id="@+id/ivFile3Doodle"
+                android:layout_width="68dp"
+                android:layout_height="0dp"
+                android:layout_marginVertical="8dp"
+                android:layout_weight="1"
+                android:contentDescription="@string/slot_3"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_file_doodle_3" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-black"
+                android:letterSpacing="0.03"
+                android:text="@string/file_3_label"
+                android:textAllCaps="true"
+                android:textColor="#2A2038"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ISAAC-STYLE DELETE FILE BUTTON -->
+    <LinearLayout
+        android:id="@+id/btnDeleteFileMode"
+        android:layout_width="wrap_content"
+        android:layout_height="56dp"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/bg_btn_arcade_danger"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:minWidth="210dp"
+        android:orientation="horizontal"
+        android:paddingHorizontal="24dp"
+        android:paddingBottom="5dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_skull" />
+
+        <com.example.roguesweeper.presentation.components.CartoonTextView
+            android:id="@+id/tvDeleteButtonLabel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="16dp"
-            android:letterSpacing="0.02"
-            android:text="@string/btn_reset_slot"
-            android:textColor="@color/text_tertiary"
-            android:textSize="13sp"
-            app:icon="@drawable/ic_refresh"
-            app:iconPadding="6dp"
-            app:iconSize="16dp"
-            app:iconTint="@color/text_tertiary"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/btnOpenShop"
-            app:layout_constraintVertical_bias="0.0" />
+            android:layout_marginStart="10dp"
+            android:fontFamily="sans-serif-black"
+            android:letterSpacing="0.04"
+            android:text="@string/btn_delete_file"
+            android:textAllCaps="true"
+            android:textColor="@color/white"
+            android:textSize="14sp"
+            app:cartoonShadowOffset="1.5dp"
+            app:cartoonStrokeWidth="3.5dp" />
+    </LinearLayout>
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
-</ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,34 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.example.roguesweeper.presentation.components.BoardCellLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cellRoot"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:padding="2dp">
+    android:clipChildren="false"
+    android:clipToPadding="false">
 
     <FrameLayout
         android:id="@+id/cellContainer"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:background="@drawable/bg_cell_covered"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintDimensionRatio="1:1"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false">
 
-        <!-- Number for revealed safe cells -->
-        <TextView
+        <!-- Thick Cartoon-Outlined Number floating directly on Seamless Blue Floor -->
+        <com.example.roguesweeper.presentation.components.CartoonTextView
             android:id="@+id/tvCell"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:fontFamily="sans-serif-black"
             android:gravity="center"
             android:includeFontPadding="false"
-            android:textSize="18sp"
+            android:textSize="19sp"
             android:textStyle="bold"
-            tools:text="3" />
+            app:cartoonShadowOffset="1.5dp"
+            app:cartoonStrokeColor="@color/cartoon_ink"
+            app:cartoonStrokeWidth="3.5dp"
+            tools:text="2" />
 
-        <!-- Icon for Mine or Flag -->
+        <!-- Cartoon Flag Pennant or Cartoon Fuse Bomb -->
         <ImageView
             android:id="@+id/ivCellIcon"
             android:layout_width="match_parent"
@@ -37,9 +38,9 @@
             android:contentDescription="@null"
             android:padding="7dp"
             android:visibility="gone"
-            tools:src="@drawable/ic_mine"
+            tools:src="@drawable/ic_flag_marker"
             tools:visibility="visible" />
 
     </FrameLayout>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</com.example.roguesweeper.presentation.components.BoardCellLayout>

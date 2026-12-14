@@ -1,0 +1,39 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="640dp"
+    android:viewportWidth="360"
+    android:viewportHeight="640">
+    <!-- 1-1: ENTRADA DEL PRAT (Open Meadow Hills & Breezy Sky) -->
+    <path
+        android:fillColor="#163022"
+        android:pathData="M0,0h360v640h-360z" />
+    <!-- Top Sky Glow -->
+    <path
+        android:fillColor="#1F4530"
+        android:pathData="M0,0h360v210 Q180,260 0,210 Z" />
+    <!-- Soft Cartoon Clouds -->
+    <path
+        android:fillColor="#29593E"
+        android:pathData="M30,85 Q55,68 82,82 Q105,72 122,90 L25,90 Z" />
+    <path
+        android:fillColor="#29593E"
+        android:pathData="M240,70 Q268,52 295,68 Q318,58 336,76 L235,76 Z" />
+    <!-- Distant Rolling Meadow Hills -->
+    <path
+        android:fillColor="#1B3D28"
+        android:pathData="M0,500 Q95,455 195,495 Q285,460 360,490 L360,640 L0,640 Z" />
+    <!-- Foreground Grassy Mound & Winding Entrance Trail -->
+    <path
+        android:fillColor="#112619"
+        android:pathData="M0,545 Q110,515 220,550 Q300,530 360,555 L360,640 L0,640 Z" />
+    <path
+        android:fillColor="#2A241B"
+        android:pathData="M145,540 Q175,585 130,640 L225,640 Q205,585 195,542 Z" />
+    <!-- Meadow Grass Blades -->
+    <path
+        android:fillColor="#358C3F"
+        android:pathData="M28,545 L34,522 L40,545 L46,528 L52,546 Z" />
+    <path
+        android:fillColor="#358C3F"
+        android:pathData="M302,552 L308,528 L314,552 L321,533 L327,553 Z" />
+</vector>

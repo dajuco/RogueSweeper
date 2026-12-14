@@ -1,0 +1,32 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="640dp"
+    android:viewportWidth="360"
+    android:viewportHeight="640">
+    <!-- 2-3: EL GRAN POMER (Giant Ancient Apple Tree Boss Clearing) -->
+    <path
+        android:fillColor="#30161B"
+        android:pathData="M0,0h360v640h-360z" />
+    <!-- Giant Ancient Tree Roots & Trunk Framing the Edges -->
+    <path
+        android:fillColor="#3D2216"
+        android:pathData="M0,80 Q32,260 16,520 Q45,555 75,565 L0,565 Z" />
+    <path
+        android:fillColor="#3D2216"
+        android:pathData="M360,80 Q328,260 344,520 Q315,555 285,565 L360,565 Z" />
+    <!-- Sweeping Ancient Canopy Crown -->
+    <path
+        android:fillColor="#1B3822"
+        android:pathData="M0,0h360v118 Q270,162 180,126 Q90,162 0,118 Z" />
+    <!-- Glowing Golden & Crimson Boss Apples -->
+    <path
+        android:fillColor="#FF3B5C"
+        android:pathData="M42,126m-8,0a8,8 0,1 1,16 0a8,8 0,1 1,-16 0 M318,126m-8,0a8,8 0,1 1,16 0a8,8 0,1 1,-16 0" />
+    <path
+        android:fillColor="#FFC800"
+        android:fillAlpha="0.45"
+        android:pathData="M110,148m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0 M252,152m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0" />
+    <path
+        android:fillColor="#1C0C10"
+        android:pathData="M0,554 Q180,536 360,554 L360,640 L0,640 Z" />
+</vector>

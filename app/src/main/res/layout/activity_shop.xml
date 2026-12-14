@@ -11,128 +11,134 @@
     android:paddingBottom="16dp">
 
     <!-- Top Navigation Bar -->
-    <com.google.android.material.button.MaterialButton
+    <LinearLayout
         android:id="@+id/btnBackToMenu"
-        style="@style/Widget.Material3.Button.TextButton"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:letterSpacing="0.03"
-        android:text="@string/btn_back"
-        android:textColor="@color/primary_accent"
-        android:textSize="13sp"
-        app:icon="@drawable/ic_chevron_left"
-        app:iconPadding="4dp"
-        app:iconSize="20dp"
-        app:iconTint="@color/primary_accent"
+        android:layout_height="42dp"
+        android:background="@drawable/bg_hud_stat"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="10dp"
+        android:paddingEnd="14dp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent">
 
-    <TextView
-        android:id="@+id/tvShopSlotIndicator"
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:contentDescription="@string/btn_back"
+            android:src="@drawable/ic_chevron_left"
+            app:tint="@color/text_primary" />
+
+        <com.example.roguesweeper.presentation.components.CartoonTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="2dp"
+            android:fontFamily="sans-serif-black"
+            android:text="@string/btn_back"
+            android:textColor="@color/text_primary"
+            android:textSize="13sp"
+            app:cartoonShadowOffset="1dp"
+            app:cartoonStrokeWidth="2.5dp" />
+    </LinearLayout>
+
+    <!-- Live Cartoon Gold Wallet Pill -->
+    <LinearLayout
+        android:id="@+id/cardShopBalance"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:background="@drawable/bg_pill_accent"
-        android:letterSpacing="0.05"
-        android:paddingHorizontal="12dp"
-        android:paddingVertical="4dp"
-        android:textColor="@color/primary_accent"
-        android:textSize="11sp"
-        android:textStyle="bold"
+        android:layout_height="46dp"
+        android:background="@drawable/bg_arcade_card"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="14dp"
+        android:paddingBottom="5dp"
         app:layout_constraintBottom_toBottomOf="@id/btnBackToMenu"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/btnBackToMenu"
-        tools:text="Ranura 1" />
+        app:layout_constraintTop_toTopOf="@id/btnBackToMenu">
 
-    <!-- Title & Subtitle -->
-    <TextView
-        android:id="@+id/tvShopTitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:letterSpacing="0.04"
-        android:text="@string/shop_title"
-        android:textColor="@color/text_primary"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/btnBackToMenu" />
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_coin" />
 
-    <TextView
-        android:id="@+id/tvShopSubtitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="3dp"
-        android:text="@string/shop_subtitle"
-        android:textColor="@color/text_secondary"
-        android:textSize="13sp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvShopTitle" />
+        <com.example.roguesweeper.presentation.components.CartoonTextView
+            android:id="@+id/tvShopBalance"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:fontFamily="sans-serif-black"
+            android:textColor="@color/accent_gold"
+            android:textSize="17sp"
+            app:cartoonShadowOffset="1.5dp"
+            app:cartoonStrokeWidth="3.5dp"
+            tools:text="250" />
+    </LinearLayout>
 
-    <!-- Permanent Balance Card -->
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/cardShopBalance"
+    <!-- Cartoon Header Block -->
+    <LinearLayout
+        android:id="@+id/llShopHeader"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        app:cardBackgroundColor="@color/gold_bg"
-        app:cardCornerRadius="18dp"
-        app:cardElevation="0dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tvShopSubtitle"
-        app:strokeColor="@color/gold_border"
-        app:strokeWidth="1.2dp">
+        app:layout_constraintTop_toBottomOf="@id/btnBackToMenu">
+
+        <ImageView
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginEnd="10dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_store" />
 
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingHorizontal="18dp"
-            android:paddingVertical="14dp">
+            android:layout_weight="1"
+            android:orientation="vertical">
 
-            <LinearLayout
-                android:layout_width="0dp"
+            <com.example.roguesweeper.presentation.components.CartoonTextView
+                android:id="@+id/tvShopTitle"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
+                android:fontFamily="sans-serif-black"
+                android:letterSpacing="0.02"
+                android:text="@string/shop_title"
+                android:textColor="@color/accent_gold_bright"
+                android:textSize="26sp"
+                app:cartoonShadowOffset="2dp"
+                app:cartoonStrokeWidth="4dp" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:letterSpacing="0.06"
-                    android:text="@string/shop_balance_label"
-                    android:textAllCaps="true"
-                    android:textColor="@color/accent_gold"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvShopBalance"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:textColor="@color/text_primary"
-                    android:textSize="22sp"
-                    android:textStyle="bold"
-                    tools:text="250 pts" />
-            </LinearLayout>
-
-            <FrameLayout
-                android:layout_width="44dp"
-                android:layout_height="44dp"
-                android:background="@drawable/bg_pill_gold"
-                android:padding="8dp">
-
-                <ImageView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_coin" />
-            </FrameLayout>
-
+            <TextView
+                android:id="@+id/tvShopSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/shop_subtitle"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
         </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
+
+        <com.example.roguesweeper.presentation.components.CartoonTextView
+            android:id="@+id/tvShopSlotIndicator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_pill_gold"
+            android:fontFamily="sans-serif-black"
+            android:letterSpacing="0.04"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4dp"
+            android:textColor="@color/accent_gold"
+            android:textSize="11sp"
+            app:cartoonShadowOffset="1dp"
+            app:cartoonStrokeWidth="2.5dp"
+            tools:text="Ranura 1" />
+    </LinearLayout>
 
     <!-- Upgrades RecyclerView -->
     <androidx.recyclerview.widget.RecyclerView
@@ -141,11 +147,12 @@
         android:layout_height="0dp"
         android:layout_marginTop="16dp"
         android:clipToPadding="false"
-        android:paddingBottom="16dp"
+        android:overScrollMode="never"
+        android:paddingBottom="20dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cardShopBalance"
+        app:layout_constraintTop_toBottomOf="@id/llShopHeader"
         tools:listitem="@layout/item_upgrade" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

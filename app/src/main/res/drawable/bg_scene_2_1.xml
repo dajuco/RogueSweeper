@@ -1,0 +1,31 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="640dp"
+    android:viewportWidth="360"
+    android:viewportHeight="640">
+    <!-- 2-1: VORA DEL POMERAR (Orchard Edge & Distant Apple Trees) -->
+    <path
+        android:fillColor="#241914"
+        android:pathData="M0,0h360v640h-360z" />
+    <path
+        android:fillColor="#33231B"
+        android:pathData="M0,0h360v200 Q180,245 0,200 Z" />
+    <!-- Distant Rounded Apple Tree Silhouettes -->
+    <path
+        android:fillColor="#223824"
+        android:pathData="M48,495m-36,0a36,36 0,1 1,72 0a36,36 0,1 1,-72 0" />
+    <path
+        android:fillColor="#223824"
+        android:pathData="M312,498m-38,0a38,38 0,1 1,76 0a38,38 0,1 1,-76 0" />
+    <path
+        android:fillColor="#3B2316"
+        android:pathData="M42,515h12v40h-12z M306,518h12v40h-12z" />
+    <!-- Tiny Red Apples on Distant Trees -->
+    <path
+        android:fillColor="#C9283E"
+        android:pathData="M35,485m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0 M62,496m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0 M298,490m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0 M325,502m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
+    <!-- Orchard Ground -->
+    <path
+        android:fillColor="#18100C"
+        android:pathData="M0,548 Q180,526 360,548 L360,640 L0,640 Z" />
+</vector>

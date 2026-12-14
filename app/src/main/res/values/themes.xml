@@ -1,7 +1,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <style name="Base.Theme.Roguesweeper" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="android:statusBarColor">@color/bg_dark_gradient_top</item>
-        <item name="android:navigationBarColor">@color/bg_dark_gradient_bottom</item>
+        <item name="android:statusBarColor">@color/bg_dark</item>
+        <item name="android:navigationBarColor">@color/bg_dark</item>
         <item name="android:windowBackground">@drawable/bg_screen</item>
         <item name="colorPrimary">@color/primary_accent</item>
         <item name="colorSecondary">@color/accent_gold</item>
@@ -23,6 +23,6 @@
     </style>
 
     <style name="ShapeAppearance.Roguesweeper.Dialog" parent="ShapeAppearance.Material3.MediumComponent">
-        <item name="cornerSize">18dp</item>
+        <item name="cornerSize">20dp</item>
     </style>
 </resources>

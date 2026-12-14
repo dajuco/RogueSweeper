@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Isaac-inspired Chunky Parchment Save Poster with Thick Comic Outline -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="18dp" />
+            <solid android:color="@color/cartoon_ink" />
+        </shape>
+    </item>
+    <!-- Warm aged-parchment 3D bottom lip -->
+    <item
+        android:bottom="3dp"
+        android:left="3dp"
+        android:right="3dp"
+        android:top="3dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="15dp" />
+            <solid android:color="#A89B82" />
+        </shape>
+    </item>
+    <!-- Crisp cream top rim -->
+    <item
+        android:bottom="9dp"
+        android:left="3dp"
+        android:right="3dp"
+        android:top="3dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="15dp" />
+            <solid android:color="#FFFDF5" />
+        </shape>
+    </item>
+    <!-- Main warm parchment poster surface -->
+    <item
+        android:bottom="9dp"
+        android:left="3dp"
+        android:right="3dp"
+        android:top="5.5dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="14dp" />
+            <solid android:color="#EAE0CA" />
+        </shape>
+    </item>
+</layer-list>

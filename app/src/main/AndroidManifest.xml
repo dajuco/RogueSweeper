@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <application
+        android:name=".RogueSweeperApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -12,7 +13,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Roguesweeper">
 
-        <!-- Pantalla Principal / Menú i Selecció de Ranura -->
+        <!-- Pantalla 1: Selector d'Arxius (estil Isaac) -->
         <activity
             android:name=".presentation.screens.MainActivity"
             android:exported="true"
@@ -24,18 +25,25 @@
             </intent-filter>
         </activity>
 
-        <!-- Pantalla de Joc (GameScreen) -->
+        <!-- Pantalla 2: Resum de Partida / Hub (Mida, Dificultat, Escuts, Vides, Multiplicador) -->
         <activity
-            android:name=".presentation.screens.GameActivity"
+            android:name=".presentation.screens.HubActivity"
             android:exported="false"
             android:parentActivityName=".presentation.screens.MainActivity"
             android:windowSoftInputMode="adjustResize" />
 
-        <!-- Pantalla de Botiga de Millores (ShopScreen) -->
+        <!-- Pantalla 3: Joc Buscamines -->
+        <activity
+            android:name=".presentation.screens.GameActivity"
+            android:exported="false"
+            android:parentActivityName=".presentation.screens.HubActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Pantalla 4: Botiga de Millores -->
         <activity
             android:name=".presentation.screens.ShopActivity"
             android:exported="false"
-            android:parentActivityName=".presentation.screens.MainActivity"
+            android:parentActivityName=".presentation.screens.HubActivity"
             android:windowSoftInputMode="adjustResize" />
 
     </application>

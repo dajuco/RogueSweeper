@@ -1,0 +1,30 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="640dp"
+    android:viewportWidth="360"
+    android:viewportHeight="640">
+    <!-- 2-2: CAMÍ DE POMES (Dense Apple Canopy & Harvest Baskets) -->
+    <path
+        android:fillColor="#2B1B15"
+        android:pathData="M0,0h360v640h-360z" />
+    <!-- Overhanging Leafy Orchard Canopy at Top -->
+    <path
+        android:fillColor="#1E3B24"
+        android:pathData="M0,0h360v95 Q310,130 255,102 Q180,138 105,102 Q50,130 0,95 Z" />
+    <!-- Hanging Apples from Top Canopy -->
+    <path
+        android:fillColor="#D92642"
+        android:pathData="M48,108m-7,0a7,7 0,1 1,14 0a7,7 0,1 1,-14 0 M180,122m-7,0a7,7 0,1 1,14 0a7,7 0,1 1,-14 0 M310,108m-7,0a7,7 0,1 1,14 0a7,7 0,1 1,-14 0" />
+    <!-- Wooden Harvest Baskets at Bottom -->
+    <path
+        android:fillColor="#59351F"
+        android:strokeColor="#170D08"
+        android:strokeWidth="2.5"
+        android:pathData="M24,522 L68,522 L62,554 L30,554 Z M292,522 L336,522 L330,554 L298,554 Z" />
+    <path
+        android:fillColor="#D92642"
+        android:pathData="M36,520m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0 M52,519m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0 M306,520m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0 M322,519m-6,0a6,6 0,1 1,12 0a6,6 0,1 1,-12 0" />
+    <path
+        android:fillColor="#1A0F0B"
+        android:pathData="M0,550 Q180,532 360,550 L360,640 L0,640 Z" />
+</vector>

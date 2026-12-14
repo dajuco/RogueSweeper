@@ -3,7 +3,11 @@ package com.example.roguesweeper.presentation.screens
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.view.HapticFeedbackConstants
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.roguesweeper.R
 import com.example.roguesweeper.data.file.MockProfileRepository
@@ -32,8 +36,25 @@ class ShopActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         binding = ActivityShopBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        val density = resources.displayMetrics.density
+        val padH = (20 * density).toInt()
+        val padTop = (14 * density).toInt()
+        val padBottom = (16 * density).toInt()
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.shopRoot) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(
+                systemBars.left + padH,
+                systemBars.top + padTop,
+                systemBars.right + padH,
+                systemBars.bottom + padBottom
+            )
+            insets
+        }
 
         slotId = intent.getStringExtra(EXTRA_SLOT_ID) ?: "slot_1"
 
@@ -42,14 +63,19 @@ class ShopActivity : AppCompatActivity() {
     }
 
     private fun setupViews() {
-        val slotLabel = if (slotId == "slot_1") getString(R.string.slot_1) else getString(R.string.slot_2)
+        val slotLabel = when (slotId) {
+            "slot_2" -> getString(R.string.file_2_label)
+            "slot_3" -> getString(R.string.file_3_label)
+            else -> getString(R.string.file_1_label)
+        }
         binding.tvShopSlotIndicator.text = slotLabel
 
         binding.btnBackToMenu.setOnClickListener {
+            it.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
             finish()
         }
 
-        adapter = UpgradeAdapter(emptyList()) { upgrade ->
+        adapter = UpgradeAdapter(emptyList(), 0) { upgrade ->
             processUpgradePurchase(upgrade)
         }
 
@@ -59,8 +85,8 @@ class ShopActivity : AppCompatActivity() {
 
     private fun loadProfileData() {
         currentProfile = MockProfileRepository.loadProfile(slotId)
-        binding.tvShopBalance.text = "${currentProfile.points} punts"
-        adapter.updateList(currentProfile.upgrades)
+        binding.tvShopBalance.text = currentProfile.points.toString()
+        adapter.updateList(currentProfile.upgrades, currentProfile.points)
     }
 
     private fun processUpgradePurchase(upgrade: Upgrade) {
@@ -68,6 +94,7 @@ class ShopActivity : AppCompatActivity() {
 
         val cost = upgrade.currentCost
         if (currentProfile.points < cost) {
+            binding.cardShopBalance.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
             Snackbar.make(
                 binding.root,
                 getString(R.string.insufficient_points),
@@ -76,7 +103,6 @@ class ShopActivity : AppCompatActivity() {
             return
         }
 
-        // Simula la transacció de compra (que David connectarà amb UpgradeService / TransactionHelper)
         val updatedPoints = currentProfile.points - cost
         val updatedUpgrades = currentProfile.upgrades.map { item ->
             if (item.id == upgrade.id) {
@@ -86,7 +112,6 @@ class ShopActivity : AppCompatActivity() {
             }
         }
 
-        // Si es millora la capacitat d'escuts, actualitzem els escuts inicials del perfil
         val newShields = if (upgrade.id == "shield_capacity") {
             currentProfile.shields + 1
         } else {
@@ -102,12 +127,21 @@ class ShopActivity : AppCompatActivity() {
         MockProfileRepository.saveProfile(updatedProfile)
         currentProfile = updatedProfile
 
-        binding.tvShopBalance.text = "${currentProfile.points} punts"
-        adapter.updateList(currentProfile.upgrades)
+        binding.tvShopBalance.text = currentProfile.points.toString()
+        binding.cardShopBalance.animate()
+            .scaleX(1.1f)
+            .scaleY(1.1f)
+            .setDuration(80)
+            .withEndAction {
+                binding.cardShopBalance.animate().scaleX(1f).scaleY(1f).setDuration(110).start()
+            }
+            .start()
+
+        adapter.updateList(currentProfile.upgrades, currentProfile.points)
 
         Snackbar.make(
             binding.root,
-            "${getString(R.string.upgrade_success)} (${upgrade.name} Lv.${upgrade.level + 1})",
+            "${getString(R.string.upgrade_success)} (${upgrade.name} Nv.${upgrade.level + 1})",
             Snackbar.LENGTH_SHORT
         ).show()
     }

@@ -1,0 +1,26 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Cute Cartoon Skull for Delete File Button (Isaac vibe) -->
+    <path
+        android:fillColor="#FFFDF7"
+        android:strokeColor="#120D1D"
+        android:strokeWidth="2.2"
+        android:strokeLineJoin="round"
+        android:pathData="M12,3 C7,3 4,6.5 4,11 C4,13.8 5.4,16 7.5,17 L7.5,20.5 L16.5,20.5 L16.5,17 C18.6,16 20,13.8 20,11 C20,6.5 17,3 12,3 Z" />
+    <!-- Eye Sockets -->
+    <path
+        android:fillColor="#120D1D"
+        android:pathData="M8.8,11.5m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0" />
+    <path
+        android:fillColor="#120D1D"
+        android:pathData="M15.2,11.5m-2,0a2,2 0,1 1,4 0a2,2 0,1 1,-4 0" />
+    <!-- Teeth notches -->
+    <path
+        android:strokeColor="#120D1D"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M10.5,17.5 L10.5,20.5 M13.5,17.5 L13.5,20.5" />
+</vector>

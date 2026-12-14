@@ -1,0 +1,53 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Isaac-inspired Cartoon Save File Doodle 1: Happy arms-up Bomb-Buddy! -->
+    <!-- Arms raised -->
+    <path
+        android:strokeColor="#2A2038"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:pathData="M21,36 Q12,28 11,19 M43,36 Q52,28 53,19" />
+    <!-- Little legs -->
+    <path
+        android:strokeColor="#2A2038"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:pathData="M26,47 L22,57 M38,47 L42,57" />
+    <!-- Plump sketch body -->
+    <path
+        android:fillColor="#FFF8E8"
+        android:strokeColor="#2A2038"
+        android:strokeWidth="4.5"
+        android:pathData="M32,34m-15,0a15,15 0,1 1,30 0a15,15 0,1 1,-30 0" />
+    <!-- Tiny fuse & spark -->
+    <path
+        android:strokeColor="#2A2038"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:pathData="M32,19 Q34,12 40,11" />
+    <path
+        android:fillColor="#FF3B5C"
+        android:pathData="M43,7 L44.5,10 L47.5,11.5 L44.5,13 L43,16 L41.5,13 L38.5,11.5 L41.5,10 Z" />
+    <!-- Big cute cartoon eyes -->
+    <path
+        android:fillColor="#2A2038"
+        android:pathData="M26,33m-3.2,0a3.2,3.6 0,1 1,6.4 0a3.2,3.6 0,1 1,-6.4 0" />
+    <path
+        android:fillColor="#2A2038"
+        android:pathData="M38,33m-3.2,0a3.2,3.6 0,1 1,6.4 0a3.2,3.6 0,1 1,-6.4 0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M25,31.5m-1.1,0a1.1,1.1 0,1 1,2.2 0a1.1,1.1 0,1 1,-2.2 0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M37,31.5m-1.1,0a1.1,1.1 0,1 1,2.2 0a1.1,1.1 0,1 1,-2.2 0" />
+    <!-- Happy mouth -->
+    <path
+        android:strokeColor="#2A2038"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M28,40 Q32,44 36,40" />
+</vector>

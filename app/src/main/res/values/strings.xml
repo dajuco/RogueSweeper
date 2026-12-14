@@ -1,53 +1,92 @@
 <resources>
     <string name="app_name">RogueSweeper</string>
     <string name="tagline">Buscamines roguelite tàctil</string>
-    <string name="game_edition">ROGUELITE EDITION</string>
-    
-    <!-- Slots -->
-    <string name="slot_1">Ranura 1</string>
-    <string name="slot_2">Ranura 2</string>
+    <string name="game_edition">ROGUELITE</string>
+
+    <!-- File Select (Isaac Style) -->
+    <string name="file_select_title">Selecciona Arxiu</string>
+    <string name="file_1_label">Arxiu 1</string>
+    <string name="file_2_label">Arxiu 2</string>
+    <string name="file_3_label">Arxiu 3</string>
+    <string name="btn_delete_file">Esborrar Arxiu</string>
+    <string name="btn_cancel_delete">Cancel·lar</string>
+    <string name="delete_file_hint">Toca un arxiu per esborrar-lo</string>
+    <string name="btn_files">Arxius</string>
+
+    <!-- Slots (Legacy compatibility) -->
+    <string name="slot_1">Arxiu 1</string>
+    <string name="slot_2">Arxiu 2</string>
+    <string name="slot_3">Arxiu 3</string>
     <string name="current_profile">Estat del Perfil</string>
-    <string name="points_label">Saldo</string>
+    <string name="points_label">Botí</string>
     <string name="shields_label">Escuts</string>
+    <string name="lives_label">Vides</string>
+    <string name="multiplier_label">Multiplicador</string>
     <string name="upgrades_active_label">Millores</string>
     <string name="slot_prompt">Perfil actiu</string>
-    
-    <!-- Main Menu Buttons -->
+
+    <!-- Hub & Campaign Selectors -->
+    <string name="hub_summary_title">Campanya i Preparació</string>
+    <string name="world_selector_label">Selecciona Món</string>
+    <string name="sublevel_selector_label">Fase de l\'Escenari</string>
+    <string name="campaign_progress_fmt">FASE %1$d/%2$d</string>
+    <string name="world_locked_msg">Supera el Cap del món anterior per desbloquejar aquest món!</string>
+    <string name="stage_locked_msg">Supera la fase anterior per avançar a aquest escenari!</string>
+    <string name="boss_badge_label">CAP FINAL</string>
+    <string name="btn_minesweeper">JUGAR FASE</string>
     <string name="btn_play">JUGAR PARTIDA</string>
-    <string name="btn_shop">BOTIGA DE MILLORES</string>
-    <string name="btn_reset_slot">Reiniciar Ranura</string>
-    
+    <string name="btn_shop">BOTIGA</string>
+    <string name="btn_reset_slot">Reiniciar Arxiu</string>
+    <string name="btn_reset_short">Reiniciar</string>
+
     <!-- Shop Screen -->
-    <string name="shop_title">Botiga de Millores</string>
-    <string name="shop_subtitle">Inverteix el botí acumulat en millores permanents</string>
-    <string name="btn_back">Tornar</string>
-    <string name="btn_upgrade">Millorar</string>
-    <string name="max_level_reached">Nivell Màxim</string>
+    <string name="shop_title">Botiga</string>
+    <string name="shop_subtitle">Millores permanents per a aquest arxiu</string>
+    <string name="btn_back">Campanya</string>
+    <string name="btn_upgrade">MILLORAR</string>
+    <string name="max_level_reached">MÀXIM</string>
     <string name="insufficient_points">Punts insuficients per a aquesta millora!</string>
     <string name="upgrade_success">Millora adquirida amb èxit!</string>
-    <string name="shop_balance_label">Saldo disponible</string>
-    
+    <string name="shop_balance_label">Botí disponible</string>
+
     <!-- Game Screen (HUD & Actions) -->
     <string name="game_title">RogueSweeper</string>
     <string name="mode_reveal">Descobrir</string>
     <string name="mode_flag">Bandera</string>
+    <string name="mode_radar">Radar</string>
     <string name="hud_mines">MINES</string>
     <string name="hud_shields">ESCUTS</string>
+    <string name="hud_lives">VIDES</string>
     <string name="hud_points">BOTÍ</string>
     <string name="btn_surrender">Sortir</string>
-    <string name="surrender_confirm_title">Abandonar partida?</string>
-    <string name="surrender_confirm_msg">Es conservaran tots els punts obtinguts fins ara.</string>
-    <string name="shield_saved_toast">Un escut ha absorbit la detonació!</string>
-    <string name="game_instruction">Toc curt per actuar • Toc mantingut per marcar bandera</string>
+    <string name="surrender_confirm_title">Abandonar fase?</string>
+    <string name="surrender_confirm_msg">Es conservaran tots els punts obtinguts fins ara, però no superaràs el nivell.</string>
+    <string name="shield_saved_toast">🛡️ Escut consumit! Has sobreviscut a la mina.</string>
+    <string name="life_saved_toast">❤️ Vida consumida! T\'has salvat pels pèls.</string>
+    <string name="radar_first_click_toast">📡 Descobreix primer una casella per calibrar el radar!</string>
+    <string name="radar_no_mines_toast">📡 Ja tens totes les mines marcades!</string>
+    <string name="radar_marked_toast">📡 Radar activat! Mina oculta detectada i marcada.</string>
+    <string name="game_instruction">Toc curt: acció / acord numèric • Toc llarg: bandera</string>
+
+    <!-- Boss Quotes & Status -->
+    <string name="boss_soldier_intro">«Cap recluta creuarà la meva trinxera!»</string>
+    <string name="boss_apple_intro">«Vigila la tija... estic a punt d\'esclatar!»</string>
+    <string name="boss_dragon_intro">«El tron del castell crema sota les meves ales!»</string>
+    <string name="boss_hurt_quote">«Ugh! Això ha fet mal!»</string>
+    <string name="boss_low_hp_quote">«Gairebé sense forces...!»</string>
+    <string name="boss_defeated_quote">«DERROTAT!»</string>
 
     <!-- Dialogs and End of Game -->
-    <string name="victory_title">VICTÒRIA!</string>
-    <string name="victory_message">Has netejat totes les mines del sector!</string>
+    <string name="victory_title">FASE SUPERADA!</string>
+    <string name="boss_victory_title">CAP DERROTAT!</string>
+    <string name="victory_message">Has netejat totes les mines d\'aquest escenari!</string>
+    <string name="boss_victory_message">Has vençut el Cap i assegurat la zona!</string>
     <string name="defeat_title">DETONACIÓ!</string>
-    <string name="defeat_message">Has trepitjat una mina sense escuts protectors.</string>
-    <string name="claim_and_exit">Cobrar botí i sortir</string>
-    <string name="reset_confirm_title">Reiniciar progrés?</string>
-    <string name="reset_confirm_message">Estàs segur que vols reiniciar les dades d\'aquesta ranura? Es perdran el saldo i totes les millores permanents.</string>
+    <string name="defeat_message">T\'has quedat sense escuts ni vides.</string>
+    <string name="claim_and_exit">Tornar al Hub</string>
+    <string name="next_stage_btn">Següent Fase</string>
+    <string name="reset_confirm_title">Esborrar arxiu?</string>
+    <string name="reset_confirm_message">Estàs segur que vols reiniciar les dades d\'aquest arxiu? Es perdran el saldo, el progrés de nivells i les millores permanents.</string>
     <string name="confirm">Confirmar</string>
     <string name="cancel">Cancel·lar</string>
 </resources>

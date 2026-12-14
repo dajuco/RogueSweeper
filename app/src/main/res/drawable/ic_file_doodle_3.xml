@@ -1,0 +1,46 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Isaac-inspired Cartoon Save File Doodle 3: Crowned Victory Buddy! -->
+    <!-- Cheering arms -->
+    <path
+        android:strokeColor="#2A2038"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:pathData="M20,38 Q11,32 10,23 M44,38 Q53,32 54,23" />
+    <!-- Happy jumping legs -->
+    <path
+        android:strokeColor="#2A2038"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:pathData="M26,48 L21,57 M38,48 L43,57" />
+    <!-- Body -->
+    <path
+        android:fillColor="#FFF8E8"
+        android:strokeColor="#2A2038"
+        android:strokeWidth="4.5"
+        android:pathData="M32,36m-15,0a15,15 0,1 1,30 0a15,15 0,1 1,-30 0" />
+    <!-- Golden Crown on top -->
+    <path
+        android:fillColor="#FFC800"
+        android:strokeColor="#2A2038"
+        android:strokeWidth="3.5"
+        android:strokeLineJoin="round"
+        android:pathData="M21,23 L19,11 L27,16 L32,8 L37,16 L45,11 L43,23 Z" />
+    <!-- Starry eyes -->
+    <path
+        android:fillColor="#2A2038"
+        android:pathData="M26,35m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0 M38,35m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0" />
+    <path
+        android:fillColor="#FFC800"
+        android:pathData="M26,34m-1.2,0a1.2,1.2 0,1 1,2.4 0a1.2,1.2 0,1 1,-2.4 0 M38,34m-1.2,0a1.2,1.2 0,1 1,2.4 0a1.2,1.2 0,1 1,-2.4 0" />
+    <!-- Big triumphant open smile -->
+    <path
+        android:fillColor="#FF3B5C"
+        android:strokeColor="#2A2038"
+        android:strokeWidth="2.8"
+        android:strokeLineJoin="round"
+        android:pathData="M26,41 Q32,48 38,41 Z" />
+</vector>

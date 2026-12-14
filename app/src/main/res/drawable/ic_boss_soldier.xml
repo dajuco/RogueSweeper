@@ -1,0 +1,116 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="84dp"
+    android:height="84dp"
+    android:viewportWidth="84"
+    android:viewportHeight="84">
+    <!-- WORLD 1 BOSS: BOMBA SOLDAT (Meadow Trench Soldier Bomb) -->
+
+    <!-- Lit Fuse Cord curving out top-right -->
+    <path
+        android:strokeColor="#120D1D"
+        android:strokeWidth="6.5"
+        android:strokeLineCap="round"
+        android:pathData="M56,24 Q65,12 73,16" />
+    <path
+        android:strokeColor="#FFC800"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:pathData="M56,24 Q65,12 73,16" />
+
+    <!-- Spark Star -->
+    <path
+        android:fillColor="#FF3B5C"
+        android:strokeColor="#120D1D"
+        android:strokeWidth="2.5"
+        android:strokeLineJoin="round"
+        android:pathData="M74,6 L76.2,12 L82,14.2 L76.2,16.5 L74,22.5 L71.8,16.5 L66,14.2 L71.8,12 Z" />
+    <path
+        android:fillColor="#FFF066"
+        android:pathData="M74,14.2m-2.6,0a2.6,2.6 0,1 1,5.2 0a2.6,2.6 0,1 1,-5.2 0" />
+
+    <!-- Plump Steel Bomb Body -->
+    <path
+        android:fillColor="#2D353B"
+        android:strokeColor="#120D1D"
+        android:strokeWidth="4.8"
+        android:pathData="M41,51m-26,0a26,26 0,1 1,52 0a26,26 0,1 1,-52 0" />
+
+    <!-- Bottom Belly Shadow -->
+    <path
+        android:fillColor="#1B2126"
+        android:pathData="M18,58 A24,24 0,0,0 64,58 A22,15 0,0,1 18,58 Z" />
+
+    <!-- Chin Strap around lower cheeks -->
+    <path
+        android:strokeColor="#120D1D"
+        android:strokeWidth="5.5"
+        android:strokeLineCap="round"
+        android:pathData="M17,44 Q20,70 41,72 Q62,70 65,44" />
+    <path
+        android:strokeColor="#8A5A32"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:pathData="M17,44 Q20,70 41,72 Q62,70 65,44" />
+
+    <!-- Stern Soldier Eyes -->
+    <path
+        android:fillColor="#FFFDF7"
+        android:strokeColor="#120D1D"
+        android:strokeWidth="3"
+        android:strokeLineJoin="round"
+        android:pathData="M24,45 L37,49 C37,54.5 33,57 28.5,57 C24.5,57 22,53 24,45 Z" />
+    <path
+        android:fillColor="#120D1D"
+        android:pathData="M31,51.5m-2.4,0a2.4,2.4 0,1 1,4.8 0a2.4,2.4 0,1 1,-4.8 0" />
+
+    <path
+        android:fillColor="#FFFDF7"
+        android:strokeColor="#120D1D"
+        android:strokeWidth="3"
+        android:strokeLineJoin="round"
+        android:pathData="M58,45 L45,49 C45,54.5 49,57 53.5,57 C57.5,57 60,53 58,45 Z" />
+    <path
+        android:fillColor="#120D1D"
+        android:pathData="M51,51.5m-2.4,0a2.4,2.4 0,1 1,4.8 0a2.4,2.4 0,1 1,-4.8 0" />
+
+    <!-- Gritty Soldier Grin -->
+    <path
+        android:fillColor="#FFFDF7"
+        android:strokeColor="#120D1D"
+        android:strokeWidth="2.8"
+        android:strokeLineJoin="round"
+        android:pathData="M30,62 L52,62 C51,67 47,68.5 41,68.5 C35,68.5 31,67 30,62 Z" />
+    <path
+        android:strokeColor="#120D1D"
+        android:strokeWidth="2"
+        android:pathData="M37,62 L37,68 M45,62 L45,68" />
+
+    <!-- Chunky Olive Combat Helmet Dome -->
+    <path
+        android:fillColor="#487D36"
+        android:strokeColor="#120D1D"
+        android:strokeWidth="4.6"
+        android:strokeLineJoin="round"
+        android:pathData="M12,40 C13,18 26,12 41,12 C56,12 69,18 70,40 L12,40 Z" />
+
+    <!-- Helmet Highlight -->
+    <path
+        android:fillColor="#74B85C"
+        android:pathData="M21,31 C24,20 33,16 43,16 C35,19 28,24 25,33 Z" />
+
+    <!-- Helmet Camo Band & Rim -->
+    <path
+        android:fillColor="#2D5421"
+        android:strokeColor="#120D1D"
+        android:strokeWidth="3.6"
+        android:strokeLineJoin="round"
+        android:pathData="M10,37 Q41,43 72,37 L71,43 Q41,49 11,43 Z" />
+
+    <!-- Golden Army Star Emblem on Helmet -->
+    <path
+        android:fillColor="#FFC800"
+        android:strokeColor="#120D1D"
+        android:strokeWidth="2"
+        android:strokeLineJoin="round"
+        android:pathData="M41,20 L43.2,25.2 L48.8,25.6 L44.5,29.2 L45.8,34.6 L41,31.6 L36.2,34.6 L37.5,29.2 L33.2,25.6 L38.8,25.2 Z" />
+</vector>

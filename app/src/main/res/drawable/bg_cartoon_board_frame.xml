@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Outer Black Cartoon Outline -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="24dp" />
+            <solid android:color="@color/cartoon_ink" />
+        </shape>
+    </item>
+    <!-- Stone Frame Bottom Bevel -->
+    <item
+        android:bottom="3.5dp"
+        android:left="3.5dp"
+        android:right="3.5dp"
+        android:top="3.5dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="20.5dp" />
+            <solid android:color="@color/board_frame_lip" />
+        </shape>
+    </item>
+    <!-- Stone Frame Top Rim -->
+    <item
+        android:bottom="8dp"
+        android:left="3.5dp"
+        android:right="3.5dp"
+        android:top="3.5dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="20.5dp" />
+            <solid android:color="@color/card_top_gloss" />
+        </shape>
+    </item>
+    <!-- Stone Frame Body -->
+    <item
+        android:bottom="8dp"
+        android:left="3.5dp"
+        android:right="3.5dp"
+        android:top="6dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="19dp" />
+            <solid android:color="@color/board_frame_stone" />
+        </shape>
+    </item>
+    <!-- Inner Recessed Black Ink Well -->
+    <item
+        android:bottom="14dp"
+        android:left="9dp"
+        android:right="9dp"
+        android:top="11dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="14dp" />
+            <solid android:color="@color/board_grout_ink" />
+        </shape>
+    </item>
+</layer-list>

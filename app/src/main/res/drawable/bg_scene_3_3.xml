@@ -1,0 +1,36 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="640dp"
+    android:viewportWidth="360"
+    android:viewportHeight="640">
+    <!-- 3-3: TRON DEL REI (Final Boss Throne Room, Crimson Banners & Royal Throne!) -->
+    <path
+        android:fillColor="#26122B"
+        android:pathData="M0,0h360v640h-360z" />
+    <!-- Hanging Royal Crimson Banners -->
+    <path
+        android:fillColor="#7A1838"
+        android:strokeColor="#FFC800"
+        android:strokeWidth="2"
+        android:pathData="M24,0h46v135 L47,115 L24,135 Z M290,0h46v135 L313,115 L290,135 Z" />
+    <!-- Towering King's Throne Silhouette Rising Behind Center -->
+    <path
+        android:fillColor="#170A1C"
+        android:strokeColor="#4A2552"
+        android:strokeWidth="2.5"
+        android:pathData="M122,190 L142,120 L180,96 L218,120 L238,190 L252,535 L108,535 Z" />
+    <!-- Golden Crown Finial atop Throne Backrest -->
+    <path
+        android:fillColor="#FFC800"
+        android:fillAlpha="0.55"
+        android:pathData="M164,116 L160,100 L172,107 L180,95 L188,107 L200,100 L196,116 Z" />
+    <!-- Throne Dais Steps & Royal Carpet -->
+    <path
+        android:fillColor="#140919"
+        android:pathData="M20,536h320v22h-320z M0,556h360v84h-360z" />
+    <path
+        android:fillColor="#8C1B3D"
+        android:strokeColor="#FFC800"
+        android:strokeWidth="2"
+        android:pathData="M118,536 L242,536 L268,640 L92,640 Z" />
+</vector>

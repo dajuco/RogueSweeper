@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true">
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <corners android:radius="18dp" />
+                    <solid android:color="@color/cartoon_ink" />
+                </shape>
+            </item>
+            <item
+                android:bottom="3dp"
+                android:left="3dp"
+                android:right="3dp"
+                android:top="3dp">
+                <shape android:shape="rectangle">
+                    <corners android:radius="15dp" />
+                    <solid android:color="@color/danger_lip" />
+                </shape>
+            </item>
+            <item
+                android:bottom="8dp"
+                android:left="3dp"
+                android:right="3dp"
+                android:top="3dp">
+                <shape android:shape="rectangle">
+                    <corners android:radius="15dp" />
+                    <solid android:color="@color/danger_rose_bright" />
+                </shape>
+            </item>
+            <item
+                android:bottom="8dp"
+                android:left="3dp"
+                android:right="3dp"
+                android:top="5.5dp">
+                <shape android:shape="rectangle">
+                    <corners android:radius="14dp" />
+                    <solid android:color="@color/danger_rose" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <corners android:radius="18dp" />
+                    <solid android:color="@color/cartoon_ink" />
+                </shape>
+            </item>
+            <item
+                android:bottom="3dp"
+                android:left="3dp"
+                android:right="3dp"
+                android:top="3dp">
+                <shape android:shape="rectangle">
+                    <corners android:radius="15dp" />
+                    <solid android:color="@color/card_shadow_lip" />
+                </shape>
+            </item>
+            <item
+                android:bottom="8dp"
+                android:left="3dp"
+                android:right="3dp"
+                android:top="3dp">
+                <shape android:shape="rectangle">
+                    <corners android:radius="15dp" />
+                    <solid android:color="@color/card_top_gloss" />
+                </shape>
+            </item>
+            <item
+                android:bottom="8dp"
+                android:left="3dp"
+                android:right="3dp"
+                android:top="5.5dp">
+                <shape android:shape="rectangle">
+                    <corners android:radius="14dp" />
+                    <solid android:color="@color/bg_card" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

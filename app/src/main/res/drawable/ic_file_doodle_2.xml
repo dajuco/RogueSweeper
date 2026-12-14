@@ -1,0 +1,42 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Isaac-inspired Cartoon Save File Doodle 2: Fierce Dungeon Rogue Buddy! -->
+    <!-- Arms in battle pose -->
+    <path
+        android:strokeColor="#2A2038"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:pathData="M20,38 Q12,35 12,26 M44,38 Q52,41 53,48" />
+    <!-- Legs striding -->
+    <path
+        android:strokeColor="#2A2038"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:pathData="M25,47 L19,57 M39,47 L45,57" />
+    <!-- Body -->
+    <path
+        android:fillColor="#FFF8E8"
+        android:strokeColor="#2A2038"
+        android:strokeWidth="4.5"
+        android:pathData="M32,34m-15,0a15,15 0,1 1,30 0a15,15 0,1 1,-30 0" />
+    <!-- Fierce angled eyebrows & eyes -->
+    <path
+        android:fillColor="#2A2038"
+        android:pathData="M22,29 L30,33 L24,36 Z M42,29 L34,33 L40,36 Z" />
+    <!-- Cheeky battle grin -->
+    <path
+        android:strokeColor="#2A2038"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:pathData="M26,41 Q32,38 38,41" />
+    <!-- Mini Cyan Shield held on left -->
+    <path
+        android:fillColor="#38C2FF"
+        android:strokeColor="#2A2038"
+        android:strokeWidth="3"
+        android:strokeLineJoin="round"
+        android:pathData="M12,18 L6,21 L6,27 C6,31 9,34 12,35 C15,34 18,31 18,27 L18,21 Z" />
+</vector>

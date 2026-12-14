@@ -1,26 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Tactile 3D bottom lip -->
     <item>
         <shape android:shape="rectangle">
-            <corners android:radius="7dp" />
-            <solid android:color="@color/cell_covered_bevel_dark" />
+            <corners android:radius="10dp" />
+            <solid android:color="@color/accent_gold_lip" />
         </shape>
     </item>
-    <item
-        android:bottom="2dp"
-        android:right="1dp"
-        android:left="1dp"
-        android:top="1dp">
+    <!-- Warm tactile gold flagged tile -->
+    <item android:bottom="3dp">
         <shape android:shape="rectangle">
-            <corners android:radius="6dp" />
-            <gradient
-                android:angle="270"
-                android:startColor="#33240D"
-                android:endColor="#1E1508"
-                android:type="linear" />
+            <corners android:radius="9dp" />
+            <solid android:color="@color/accent_gold" />
             <stroke
-                android:width="1.5dp"
-                android:color="@color/accent_gold" />
+                android:width="1dp"
+                android:color="@color/accent_gold_bright" />
         </shape>
     </item>
 </layer-list>

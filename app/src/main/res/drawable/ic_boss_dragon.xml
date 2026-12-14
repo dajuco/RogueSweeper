@@ -1,0 +1,104 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="84dp"
+    android:height="84dp"
+    android:viewportWidth="84"
+    android:viewportHeight="84">
+    <!-- WORLD 3 FINAL BOSS: BOMBA DRAC (Royal Castle Dragon Bomb!) -->
+
+    <!-- Left & Right Dragon Bat-Wings -->
+    <path
+        android:fillColor="#8C1D46"
+        android:strokeColor="#120D1D"
+        android:strokeWidth="3.8"
+        android:strokeLineJoin="round"
+        android:pathData="M18,46 L3,30 L7,48 L3,58 L17,56 Z" />
+    <path
+        android:fillColor="#8C1D46"
+        android:strokeColor="#120D1D"
+        android:strokeWidth="3.8"
+        android:strokeLineJoin="round"
+        android:pathData="M66,46 L81,30 L77,48 L81,58 L67,56 Z" />
+
+    <!-- Curved Golden Dragon Horns -->
+    <path
+        android:fillColor="#FFC800"
+        android:strokeColor="#120D1D"
+        android:strokeWidth="3.8"
+        android:strokeLineJoin="round"
+        android:pathData="M25,27 C17,18 15,9 22,6 C23,14 27,19 32,23 Z" />
+    <path
+        android:fillColor="#FFC800"
+        android:strokeColor="#120D1D"
+        android:strokeWidth="3.8"
+        android:strokeLineJoin="round"
+        android:pathData="M59,27 C67,18 69,9 62,6 C61,14 57,19 52,23 Z" />
+
+    <!-- Dragon Crest Flame Fuse at Crown -->
+    <path
+        android:fillColor="#FF5500"
+        android:strokeColor="#120D1D"
+        android:strokeWidth="3.2"
+        android:strokeLineJoin="round"
+        android:pathData="M42,4 C48,11 51,18 47,25 L37,25 C33,18 36,11 42,4 Z" />
+    <path
+        android:fillColor="#FFF066"
+        android:pathData="M42,10 C45,14 46,19 44,23 L40,23 C38,19 39,14 42,10 Z" />
+
+    <!-- Armored Dragon-Scale Bomb Body -->
+    <path
+        android:fillColor="#3D1F4D"
+        android:strokeColor="#120D1D"
+        android:strokeWidth="4.8"
+        android:pathData="M42,50m-26,0a26,26 0,1 1,52 0a26,26 0,1 1,-52 0" />
+
+    <!-- Glowing Crimson Dragon Belly Plates -->
+    <path
+        android:fillColor="#C92249"
+        android:strokeColor="#120D1D"
+        android:strokeWidth="2.6"
+        android:pathData="M26,64 Q42,56 58,64 A23,18 0,0,1 26,64 Z" />
+
+    <!-- Top Scale Highlight -->
+    <path
+        android:fillColor="#65387D"
+        android:pathData="M24,38 A20,20 0,0,1 48,27 A17,15 0,0,0 27,41 Z" />
+
+    <!-- Fierce Glowing Dragon Eyes (Amber with Slit Pupils) -->
+    <path
+        android:fillColor="#FFE63B"
+        android:strokeColor="#120D1D"
+        android:strokeWidth="3.2"
+        android:strokeLineJoin="round"
+        android:pathData="M23,41 L38,46 C37,53 33,55 28,55 C23.5,55 21.5,50 23,41 Z" />
+    <path
+        android:fillColor="#120D1D"
+        android:pathData="M31,45 L33,50 L31,54 L29,50 Z" />
+
+    <path
+        android:fillColor="#FFE63B"
+        android:strokeColor="#120D1D"
+        android:strokeWidth="3.2"
+        android:strokeLineJoin="round"
+        android:pathData="M61,41 L46,46 C47,53 51,55 56,55 C60.5,55 62.5,50 61,41 Z" />
+    <path
+        android:fillColor="#120D1D"
+        android:pathData="M53,45 L55,50 L53,54 L51,50 Z" />
+
+    <!-- Twin Dragon Fangs & Roaring Mouth -->
+    <path
+        android:fillColor="#FF5500"
+        android:strokeColor="#120D1D"
+        android:strokeWidth="3"
+        android:strokeLineJoin="round"
+        android:pathData="M28,59 Q42,65 56,59 Q52,69 42,69 Q32,69 28,59 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#120D1D"
+        android:strokeWidth="1.5"
+        android:pathData="M31,59.5 L36,61 L33.5,66.5 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#120D1D"
+        android:strokeWidth="1.5"
+        android:pathData="M53,59.5 L48,61 L50.5,66.5 Z" />
+</vector>

@@ -1,0 +1,33 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="640dp"
+    android:viewportWidth="360"
+    android:viewportHeight="640">
+    <!-- 3-2: SALA PRINCIPAL (Grand Gothic Hall, Pillars & Blazing Wall Torches) -->
+    <path
+        android:fillColor="#1E1636"
+        android:pathData="M0,0h360v640h-360z" />
+    <!-- Gothic Vaulted Ceiling Arch -->
+    <path
+        android:fillColor="#130E24"
+        android:pathData="M0,0h360v130 Q180,55 0,130 Z" />
+    <!-- Stone Columns Left & Right -->
+    <path
+        android:fillColor="#151029"
+        android:pathData="M0,90h38v470h-38z M322,90h38v470h-38z" />
+    <!-- Warm Wall Torch Glows -->
+    <path
+        android:fillColor="#FF9233"
+        android:fillAlpha="0.22"
+        android:pathData="M45,155m-28,0a28,28 0,1 1,56 0a28,28 0,1 1,-56 0 M315,155m-28,0a28,28 0,1 1,56 0a28,28 0,1 1,-56 0" />
+    <path
+        android:fillColor="#FFC800"
+        android:pathData="M45,142 C51,150 51,158 45,162 C39,158 39,150 45,142 Z M315,142 C321,150 321,158 315,162 C309,158 309,150 315,142 Z" />
+    <!-- Royal Hall Floor & Carpet -->
+    <path
+        android:fillColor="#120D21"
+        android:pathData="M0,546h360v94h-360z" />
+    <path
+        android:fillColor="#5E1934"
+        android:pathData="M115,546 L245,546 L270,640 L90,640 Z" />
+</vector>
